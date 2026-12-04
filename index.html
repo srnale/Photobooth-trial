@@ -1,653 +1,889 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ribbon & Rose • Pastel Photobooth</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-gradient: linear-gradient(135deg, #fff5f8 0%, #fde8ef 50%, #f5ebff 100%);
-      --card-bg: rgba(255, 253, 250, 0.88);
-      --pink-primary: #ff9ebb;
-      --pink-deep: #c96b84;
-      --pink-soft: #ffe5ec;
-      --border-lace: #f7c5d3;
-      --text-main: #6d4352;
-      --shadow-soft: 0 18px 40px rgba(201, 107, 132, 0.14);
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ribbon & Rose • Pastel Photobooth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500;1,600&family=Quicksand:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-gradient: linear-gradient(
+          135deg,
+          #fff5f8 0%,
+          #fde8ef 50%,
+          #f5ebff 100%
+        );
+        --card-bg: rgba(255, 253, 250, 0.88);
+        --pink-primary: #ff9ebb;
+        --pink-deep: #c96b84;
+        --pink-soft: #ffe5ec;
+        --border-lace: #f7c5d3;
+        --text-main: #6d4352;
+        --shadow-soft: 0 18px 40px rgba(201, 107, 132, 0.14);
+      }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: 'Quicksand', sans-serif;
-      background: var(--bg-gradient);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 24px 16px 48px;
-      overflow-x: hidden;
-    }
+      body {
+        font-family: "Quicksand", sans-serif;
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 16px 48px;
+        overflow-x: hidden;
+      }
 
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-      position: relative;
-    }
+      /* Header */
+      header {
+        text-align: center;
+        margin-bottom: 24px;
+        position: relative;
+      }
 
-    .title-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
+      .title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
 
-    h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.9rem, 4vw, 2.6rem);
-      color: var(--pink-deep);
-      letter-spacing: 0.5px;
-    }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        color: var(--pink-deep);
+        letter-spacing: 0.5px;
+      }
 
-    .subtitle {
-      font-size: 0.95rem;
-      color: #9b6b7a;
-      margin-top: 4px;
-      font-weight: 600;
-    }
+      .subtitle {
+        font-size: 0.95rem;
+        color: #9b6b7a;
+        margin-top: 4px;
+        font-weight: 600;
+      }
 
-    /* Main Workspace Layout */
-    .booth-layout {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 32px;
-      max-width: 1040px;
-      width: 100%;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
+      /* Main Workspace Layout */
       .booth-layout {
-        grid-template-columns: 1fr;
-        justify-items: center;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 32px;
+        max-width: 1040px;
+        width: 100%;
+        align-items: start;
       }
-    }
 
-    /* Camera Booth Card */
-    .camera-card {
-      background: var(--card-bg);
-      backdrop-filter: blur(10px);
-      border: 2px solid var(--border-lace);
-      border-radius: 32px;
-      padding: 24px;
-      box-shadow: var(--shadow-soft);
-      width: 100%;
-      max-width: 620px;
-      position: relative;
-    }
+      @media (max-width: 860px) {
+        .booth-layout {
+          grid-template-columns: 1fr;
+          justify-items: center;
+        }
+      }
 
-    .corner-bow {
-      position: absolute;
-      width: 54px;
-      height: 54px;
-      z-index: 5;
-      pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(201, 107, 132, 0.2));
-    }
-    .corner-bow.top-left { top: -18px; left: -14px; transform: rotate(-14deg); }
-    .corner-bow.top-right { top: -18px; right: -14px; transform: rotate(14deg); }
+      /* Camera Booth Card */
+      .camera-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--border-lace);
+        border-radius: 32px;
+        padding: 24px;
+        box-shadow: var(--shadow-soft);
+        width: 100%;
+        max-width: 620px;
+        position: relative;
+      }
 
-    /* Scalloped Lace Viewport */
-    .viewport-wrapper {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #ffeef2;
-      border: 6px solid #ffffff;
-      box-shadow: 0 0 0 2px var(--border-lace), inset 0 0 24px rgba(255, 182, 193, 0.35);
-    }
+      .corner-bow {
+        position: absolute;
+        width: 54px;
+        height: 54px;
+        z-index: 5;
+        pointer-events: none;
+        filter: drop-shadow(0 4px 6px rgba(201, 107, 132, 0.2));
+      }
+      .corner-bow.top-left {
+        top: -18px;
+        left: -14px;
+        transform: rotate(-14deg);
+      }
+      .corner-bow.top-right {
+        top: -18px;
+        right: -14px;
+        transform: rotate(14deg);
+      }
 
-    video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-      display: block;
-      transition: filter 0.3s ease;
-    }
+      /* Scalloped Lace Viewport */
+      .viewport-wrapper {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #ffeef2;
+        border: 6px solid #ffffff;
+        box-shadow:
+          0 0 0 2px var(--border-lace),
+          inset 0 0 24px rgba(255, 182, 193, 0.35);
+      }
 
-    /* Countdown & Flash Overlays */
-    .countdown-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 6rem;
-      color: #ffffff;
-      text-shadow: 0 6px 24px rgba(201, 107, 132, 0.65);
-      background: rgba(255, 229, 236, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.15s ease;
-    }
+      video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scaleX(-1);
+        display: block;
+        transition: filter 0.3s ease;
+      }
 
-    .countdown-overlay.active {
-      opacity: 1;
-    }
+      /* Countdown & Flash Overlays */
+      .countdown-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 6rem;
+        color: #ffffff;
+        text-shadow: 0 6px 24px rgba(201, 107, 132, 0.65);
+        background: rgba(255, 229, 236, 0.18);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.15s ease;
+      }
 
-    .flash-overlay {
-      position: absolute;
-      inset: 0;
-      background: #ffffff;
-      opacity: 0;
-      pointer-events: none;
-      z-index: 10;
-    }
+      .countdown-overlay.active {
+        opacity: 1;
+      }
 
-    .flash-overlay.flash {
-      animation: cameraFlash 0.45s ease-out;
-    }
+      .flash-overlay {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 10;
+      }
 
-    @keyframes cameraFlash {
-      0% { opacity: 0.95; }
-      100% { opacity: 0; }
-    }
+      .flash-overlay.flash {
+        animation: cameraFlash 0.45s ease-out;
+      }
 
-    /* Shot Progress Pills */
-    .shot-indicators {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin: 16px 0;
-    }
+      @keyframes cameraFlash {
+        0% {
+          opacity: 0.95;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
 
-    .shot-pill {
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: #fff0f4;
-      color: #b47b8c;
-      border: 1.5px solid #f7c5d3;
-      transition: all 0.25s ease;
-    }
+      /* Shot Progress Pills */
+      .shot-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 16px 0;
+      }
 
-    .shot-pill.done {
-      background: var(--pink-primary);
-      color: #ffffff;
-      border-color: var(--pink-primary);
-    }
+      .shot-pill {
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        background: #fff0f4;
+        color: #b47b8c;
+        border: 1.5px solid #f7c5d3;
+        transition: all 0.25s ease;
+      }
 
-    /* Controls & Customization */
-    .controls-section {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+      .shot-pill.done {
+        background: var(--pink-primary);
+        color: #ffffff;
+        border-color: var(--pink-primary);
+      }
 
-    .control-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #fff8fa;
-      padding: 12px 16px;
-      border-radius: 18px;
-      border: 1.5px dashed #f5c2d1;
-    }
+      /* Controls & Customization */
+      .controls-section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
 
-    .control-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--pink-deep);
-    }
+      .control-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #fff8fa;
+        padding: 12px 16px;
+        border-radius: 18px;
+        border: 1.5px dashed #f5c2d1;
+      }
 
-    .swatch-row, .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+      .control-label {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--pink-deep);
+      }
 
-    .swatch-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 0 0 1.5px #e8b4c4;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+      .swatch-row,
+      .filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
 
-    .swatch-btn:hover {
-      transform: scale(1.12);
-    }
+      .swatch-btn {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2.5px solid #ffffff;
+        box-shadow: 0 0 0 1.5px #e8b4c4;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
 
-    .swatch-btn.active {
-      transform: scale(1.15);
-      box-shadow: 0 0 0 2.5px var(--pink-deep);
-    }
+      .swatch-btn:hover {
+        transform: scale(1.12);
+      }
 
-    .filter-btn {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1.5px solid #f3bfd0;
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: 'Quicksand', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
+      .swatch-btn.active {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 2.5px var(--pink-deep);
+      }
 
-    .filter-btn.active {
-      background: var(--pink-soft);
-      border-color: var(--pink-deep);
-      color: var(--pink-deep);
-    }
+      .filter-btn {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1.5px solid #f3bfd0;
+        background: #ffffff;
+        color: var(--text-main);
+        font-family: "Quicksand", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
 
-    .caption-input {
-      flex: 1;
-      min-width: 180px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid #f3bfd0;
-      background: #ffffff;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--pink-deep);
-      outline: none;
-    }
+      .filter-btn.active {
+        background: var(--pink-soft);
+        border-color: var(--pink-deep);
+        color: var(--pink-deep);
+      }
 
-    .caption-input:focus {
-      border-color: var(--pink-deep);
-    }
+      .caption-input {
+        flex: 1;
+        min-width: 180px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1.5px solid #f3bfd0;
+        background: #ffffff;
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 0.95rem;
+        color: var(--pink-deep);
+        outline: none;
+      }
 
-    /* Action Buttons */
-    .button-row {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 6px;
-    }
+      .caption-input:focus {
+        border-color: var(--pink-deep);
+      }
 
-    .btn-primary, .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 26px;
-      border-radius: 999px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.2s;
-      text-decoration: none;
-    }
+      /* Action Buttons */
+      .button-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 6px;
+      }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #ffa6c1 0%, #f284a6 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(242, 132, 166, 0.35);
-    }
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        font-family: "Quicksand", sans-serif;
+        font-size: 0.98rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        transition:
+          transform 0.18s ease,
+          box-shadow 0.18s ease,
+          opacity 0.2s;
+        text-decoration: none;
+      }
 
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(242, 132, 166, 0.45);
-    }
+      .btn-primary {
+        background: linear-gradient(135deg, #ffa6c1 0%, #f284a6 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 20px rgba(242, 132, 166, 0.35);
+      }
 
-    .btn-primary:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px rgba(242, 132, 166, 0.45);
+      }
 
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--pink-deep);
-      border: 2px solid #f5bfd0;
-    }
+      .btn-primary:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
 
-    .btn-secondary:hover:not(.disabled) {
-      background: #fff2f6;
-      transform: translateY(-2px);
-    }
+      .btn-secondary {
+        background: #ffffff;
+        color: var(--pink-deep);
+        border: 2px solid #f5bfd0;
+      }
 
-    .btn-secondary.disabled {
-      opacity: 0.45;
-      pointer-events: none;
-    }
+      .btn-secondary:hover:not(.disabled) {
+        background: #fff2f6;
+        transform: translateY(-2px);
+      }
 
-    /* Sound Toggle */
-    .sound-toggle {
-      background: #ffffff;
-      border: 1.5px solid #f3bfd0;
-      color: var(--pink-deep);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+      .btn-secondary.disabled {
+        opacity: 0.45;
+        pointer-events: none;
+      }
 
-    /* Strip Preview Panel */
-    .strip-panel {
-      background: var(--card-bg);
-      border: 2px solid var(--border-lace);
-      border-radius: 32px;
-      padding: 22px;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      width: 280px;
-    }
+      /* Sound Toggle */
+      .sound-toggle {
+        background: #ffffff;
+        border: 1.5px solid #f3bfd0;
+        color: var(--pink-deep);
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-family: "Quicksand", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
 
-    .strip-panel h2 {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.3rem;
-      color: var(--pink-deep);
-    }
+      /* Strip Preview Panel */
+      .strip-panel {
+        background: var(--card-bg);
+        border: 2px solid var(--border-lace);
+        border-radius: 32px;
+        padding: 22px;
+        box-shadow: var(--shadow-soft);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        width: 280px;
+      }
 
-    #stripCanvas {
-      width: 210px;
-      height: 610px;
-      border-radius: 10px;
-      box-shadow: 0 12px 28px rgba(130, 74, 92, 0.16);
-      background: #fff5f7;
-    }
+      .strip-panel h2 {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 1.3rem;
+        color: var(--pink-deep);
+      }
 
-    .error-msg {
-      color: #c94a6a;
-      font-size: 0.88rem;
-      font-weight: 600;
-      text-align: center;
-      display: none;
-      margin-top: 8px;
-    }
-  </style>
-</head>
-<body>
+      #stripCanvas {
+        width: 210px;
+        height: 610px;
+        border-radius: 10px;
+        box-shadow: 0 12px 28px rgba(130, 74, 92, 0.16);
+        background: #fff5f7;
+      }
 
-  <header>
-    <div class="title-wrap">
-      <!-- Inline Ribbon Bow SVG -->
-      <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M46 52 L28 84 L38 78 L44 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M54 52 L72 84 L62 78 L56 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect x="43" y="42" width="14" height="15" rx="6" fill="#ff8fab" stroke="#c96b84" stroke-width="3.5"/>
-      </svg>
-      <h1>Ribbon &amp; Rose Booth</h1>
-      <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M46 52 L28 84 L38 78 L44 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M54 52 L72 84 L62 78 L56 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5" stroke-linejoin="round"/>
-        <rect x="43" y="42" width="14" height="15" rx="6" fill="#ff8fab" stroke="#c96b84" stroke-width="3.5"/>
-      </svg>
-    </div>
-    <p class="subtitle">3 poses • pastel ribbon strips • instant keepsake</p>
-  </header>
-
-  <main class="booth-layout">
-    <!-- Left: Camera & Customizer -->
-    <section class="camera-card">
-      <!-- Decorative Corner Bows -->
-      <svg class="corner-bow top-left" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5"/>
-        <path d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5"/>
-        <path d="M46 52 L28 84 L38 78 L44 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5"/>
-        <path d="M54 52 L72 84 L62 78 L56 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5"/>
-        <rect x="43" y="42" width="14" height="15" rx="6" fill="#ff8fab" stroke="#c96b84" stroke-width="3.5"/>
-      </svg>
-
-      <svg class="corner-bow top-right" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5"/>
-        <path d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z" fill="#ffb3c6" stroke="#c96b84" stroke-width="3.5"/>
-        <path d="M46 52 L28 84 L38 78 L44 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5"/>
-        <path d="M54 52 L72 84 L62 78 L56 86 L50 54 Z" fill="#ffccd9" stroke="#c96b84" stroke-width="3.5"/>
-        <rect x="43" y="42" width="14" height="15" rx="6" fill="#ff8fab" stroke="#c96b84" stroke-width="3.5"/>
-      </svg>
-
-      <div class="viewport-wrapper">
-        <video id="webcam" autoplay playsinline muted></video>
-        <div id="countdown" class="countdown-overlay">3</div>
-        <div id="flash" class="flash-overlay"></div>
+      .error-msg {
+        color: #c94a6a;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-align: center;
+        display: none;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title-wrap">
+        <!-- Inline Ribbon Bow SVG -->
+        <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M46 52 L28 84 L38 78 L44 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M54 52 L72 84 L62 78 L56 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="43"
+            y="42"
+            width="14"
+            height="15"
+            rx="6"
+            fill="#ff8fab"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+        </svg>
+        <h1>Ribbon &amp; Rose Booth</h1>
+        <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true">
+          <path
+            d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M46 52 L28 84 L38 78 L44 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M54 52 L72 84 L62 78 L56 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+          <rect
+            x="43"
+            y="42"
+            width="14"
+            height="15"
+            rx="6"
+            fill="#ff8fab"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+        </svg>
       </div>
+      <p class="subtitle">3 poses • pastel ribbon strips • instant keepsake</p>
+    </header>
 
-      <p id="cameraError" class="error-msg">Please allow camera access in your browser to use the photobooth.</p>
+    <main class="booth-layout">
+      <!-- Left: Camera & Customizer -->
+      <section class="camera-card">
+        <!-- Decorative Corner Bows -->
+        <svg
+          class="corner-bow top-left"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <path
+            d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <path
+            d="M46 52 L28 84 L38 78 L44 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <path
+            d="M54 52 L72 84 L62 78 L56 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <rect
+            x="43"
+            y="42"
+            width="14"
+            height="15"
+            rx="6"
+            fill="#ff8fab"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+        </svg>
 
-      <!-- 3-Shot Status Pills -->
-      <div class="shot-indicators">
-        <span class="shot-pill" id="pill-0">Pose 1</span>
-        <span class="shot-pill" id="pill-1">Pose 2</span>
-        <span class="shot-pill" id="pill-2">Pose 3</span>
-      </div>
+        <svg
+          class="corner-bow top-right"
+          viewBox="0 0 100 100"
+          aria-hidden="true"
+        >
+          <path
+            d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <path
+            d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z"
+            fill="#ffb3c6"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <path
+            d="M46 52 L28 84 L38 78 L44 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <path
+            d="M54 52 L72 84 L62 78 L56 86 L50 54 Z"
+            fill="#ffccd9"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+          <rect
+            x="43"
+            y="42"
+            width="14"
+            height="15"
+            rx="6"
+            fill="#ff8fab"
+            stroke="#c96b84"
+            stroke-width="3.5"
+          />
+        </svg>
 
-      <!-- Customizer Controls -->
-      <div class="controls-section">
-        <!-- Frame Color Switcher -->
-        <div class="control-group">
-          <span class="control-label">Strip Theme</span>
-          <div class="swatch-row" id="swatchRow">
-            <button class="swatch-btn active" data-theme="strawberry" title="Strawberry Milk" style="background: #ffe5ec;"></button>
-            <button class="swatch-btn" data-theme="ballet" title="Ballet Ribbon" style="background: #fff5f7;"></button>
-            <button class="swatch-btn" data-theme="lavender" title="Lavender Mist" style="background: #efe6fa;"></button>
-            <button class="swatch-btn" data-theme="buttercream" title="Buttercream Lace" style="background: #fff9db;"></button>
-            <button class="swatch-btn" data-theme="mint" title="Pistachio Cream" style="background: #e6f7ef;"></button>
-            <button class="swatch-btn" data-theme="gingham" title="Pink Gingham" style="background: repeating-linear-gradient(45deg, #ffd6e0, #ffd6e0 6px, #fff 6px, #fff 12px);"></button>
+        <div class="viewport-wrapper">
+          <video id="webcam" autoplay playsinline muted></video>
+          <div id="countdown" class="countdown-overlay">3</div>
+          <div id="flash" class="flash-overlay"></div>
+        </div>
+
+        <p id="cameraError" class="error-msg">
+          Please allow camera access in your browser to use the photobooth.
+        </p>
+
+        <!-- 3-Shot Status Pills -->
+        <div class="shot-indicators">
+          <span class="shot-pill" id="pill-0">Pose 1</span>
+          <span class="shot-pill" id="pill-1">Pose 2</span>
+          <span class="shot-pill" id="pill-2">Pose 3</span>
+        </div>
+
+        <!-- Customizer Controls -->
+        <div class="controls-section">
+          <!-- Frame Color Switcher -->
+          <div class="control-group">
+            <span class="control-label">Strip Theme</span>
+            <div class="swatch-row" id="swatchRow">
+              <button
+                class="swatch-btn active"
+                data-theme="strawberry"
+                title="Strawberry Milk"
+                style="background: #ffe5ec"
+              ></button>
+              <button
+                class="swatch-btn"
+                data-theme="ballet"
+                title="Ballet Ribbon"
+                style="background: #fff5f7"
+              ></button>
+              <button
+                class="swatch-btn"
+                data-theme="lavender"
+                title="Lavender Mist"
+                style="background: #efe6fa"
+              ></button>
+              <button
+                class="swatch-btn"
+                data-theme="buttercream"
+                title="Buttercream Lace"
+                style="background: #fff9db"
+              ></button>
+              <button
+                class="swatch-btn"
+                data-theme="mint"
+                title="Pistachio Cream"
+                style="background: #e6f7ef"
+              ></button>
+              <button
+                class="swatch-btn"
+                data-theme="gingham"
+                title="Pink Gingham"
+                style="
+                  background: repeating-linear-gradient(
+                    45deg,
+                    #ffd6e0,
+                    #ffd6e0 6px,
+                    #fff 6px,
+                    #fff 12px
+                  );
+                "
+              ></button>
+            </div>
+            <button id="soundToggle" class="sound-toggle" type="button">
+              Sound: On
+            </button>
           </div>
-          <button id="soundToggle" class="sound-toggle" type="button">Sound: On</button>
-        </div>
 
-        <!-- Photo Filter Switcher -->
-        <div class="control-group">
-          <span class="control-label">Camera Filter</span>
-          <div class="filter-row" id="filterRow">
-            <button class="filter-btn active" data-filter="brightness(1.05) contrast(1.03) saturate(1.1)">Soft Glow</button>
-            <button class="filter-btn" data-filter="brightness(1.06) sepia(0.14) saturate(1.18)">Rose Film</button>
-            <button class="filter-btn" data-filter="none">Natural</button>
-            <button class="filter-btn" data-filter="grayscale(1) contrast(1.08) brightness(1.04)">Vintage B&amp;W</button>
+          <!-- Photo Filter Switcher -->
+          <div class="control-group">
+            <span class="control-label">Camera Filter</span>
+            <div class="filter-row" id="filterRow">
+              <button
+                class="filter-btn active"
+                data-filter="brightness(1.05) contrast(1.03) saturate(1.1)"
+              >
+                Soft Glow
+              </button>
+              <button
+                class="filter-btn"
+                data-filter="brightness(1.06) sepia(0.14) saturate(1.18)"
+              >
+                Rose Film
+              </button>
+              <button class="filter-btn" data-filter="none">Natural</button>
+              <button
+                class="filter-btn"
+                data-filter="grayscale(1) contrast(1.08) brightness(1.04)"
+              >
+                Vintage B&amp;W
+              </button>
+            </div>
+          </div>
+
+          <!-- Strip Note -->
+          <div class="control-group">
+            <span class="control-label">Strip Caption</span>
+            <input
+              type="text"
+              id="captionInput"
+              class="caption-input"
+              maxlength="28"
+              value="xoxo • sweet memories"
+            />
+          </div>
+
+          <!-- Main Actions -->
+          <div class="button-row">
+            <button id="startBtn" class="btn-primary" type="button">
+              <span>Take 3 Photos</span>
+            </button>
+            <a
+              id="downloadBtn"
+              class="btn-secondary disabled"
+              download="pastel-photobooth-strip.png"
+            >
+              Download Strip
+            </a>
           </div>
         </div>
+      </section>
 
-        <!-- Strip Note -->
-        <div class="control-group">
-          <span class="control-label">Strip Caption</span>
-          <input type="text" id="captionInput" class="caption-input" maxlength="28" value="xoxo • sweet memories" />
-        </div>
+      <!-- Right: Live Photo Strip Preview -->
+      <aside class="strip-panel">
+        <h2>Your Photo Strip</h2>
+        <canvas id="stripCanvas" width="420" height="1220"></canvas>
+      </aside>
+    </main>
 
-        <!-- Main Actions -->
-        <div class="button-row">
-          <button id="startBtn" class="btn-primary" type="button">
-            <span>Take 3 Photos</span>
-          </button>
-          <a id="downloadBtn" class="btn-secondary disabled" download="pastel-photobooth-strip.png">
-            Download Strip
-          </a>
-        </div>
-      </div>
-    </section>
+    <script>
+      // --- DOM Elements ---
+      const video = document.getElementById("webcam");
+      const countdownEl = document.getElementById("countdown");
+      const flashEl = document.getElementById("flash");
+      const startBtn = document.getElementById("startBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const stripCanvas = document.getElementById("stripCanvas");
+      const stripCtx = stripCanvas.getContext("2d");
+      const captionInput = document.getElementById("captionInput");
+      const soundToggle = document.getElementById("soundToggle");
+      const cameraError = document.getElementById("cameraError");
+      const pills = [
+        document.getElementById("pill-0"),
+        document.getElementById("pill-1"),
+        document.getElementById("pill-2"),
+      ];
 
-    <!-- Right: Live Photo Strip Preview -->
-    <aside class="strip-panel">
-      <h2>Your Photo Strip</h2>
-      <canvas id="stripCanvas" width="420" height="1220"></canvas>
-    </aside>
-  </main>
+      // --- State ---
+      let capturedFrames = []; // Holds 3 offscreen canvases
+      let currentTheme = "strawberry";
+      let currentFilter = "brightness(1.05) contrast(1.03) saturate(1.1)";
+      let soundEnabled = true;
+      let isCapturing = false;
 
-  <script>
-    // --- DOM Elements ---
-    const video = document.getElementById('webcam');
-    const countdownEl = document.getElementById('countdown');
-    const flashEl = document.getElementById('flash');
-    const startBtn = document.getElementById('startBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const stripCanvas = document.getElementById('stripCanvas');
-    const stripCtx = stripCanvas.getContext('2d');
-    const captionInput = document.getElementById('captionInput');
-    const soundToggle = document.getElementById('soundToggle');
-    const cameraError = document.getElementById('cameraError');
-    const pills = [
-      document.getElementById('pill-0'),
-      document.getElementById('pill-1'),
-      document.getElementById('pill-2')
-    ];
+      // --- Pastel Frame Themes ---
+      const THEMES = {
+        strawberry: {
+          bg: "#FFE5EC",
+          border: "#F497B6",
+          photoBorder: "#FFFFFF",
+          text: "#C95D7E",
+          bowFill: "#FFB3C6",
+          bowTail: "#FFCCD9",
+          bowStroke: "#C95D7E",
+          gingham: false,
+        },
+        ballet: {
+          bg: "#FFF8FA",
+          border: "#F2B5C8",
+          photoBorder: "#FFE5EC",
+          text: "#B8657E",
+          bowFill: "#FFC2D4",
+          bowTail: "#FFE0E9",
+          bowStroke: "#B8657E",
+          gingham: false,
+        },
+        lavender: {
+          bg: "#EFE6FA",
+          border: "#C3A6E8",
+          photoBorder: "#FFFFFF",
+          text: "#7B5EA7",
+          bowFill: "#D8C2F5",
+          bowTail: "#E8DCFA",
+          bowStroke: "#7B5EA7",
+          gingham: false,
+        },
+        buttercream: {
+          bg: "#FFF9DB",
+          border: "#F2C97D",
+          photoBorder: "#FFFFFF",
+          text: "#B58338",
+          bowFill: "#FFE08C",
+          bowTail: "#FFECB8",
+          bowStroke: "#B58338",
+          gingham: false,
+        },
+        mint: {
+          bg: "#E6F7EF",
+          border: "#95D5B2",
+          photoBorder: "#FFFFFF",
+          text: "#4D8B6F",
+          bowFill: "#B7E4C7",
+          bowTail: "#D8F3DC",
+          bowStroke: "#4D8B6F",
+          gingham: false,
+        },
+        gingham: {
+          bg: "#FFF5F8",
+          border: "#F284A6",
+          photoBorder: "#FFFFFF",
+          text: "#C95D7E",
+          bowFill: "#FFA6C1",
+          bowTail: "#FFD1DF",
+          bowStroke: "#C95D7E",
+          gingham: true,
+        },
+      };
 
-    // --- State ---
-    let capturedFrames = []; // Holds 3 offscreen canvases
-    let currentTheme = 'strawberry';
-    let currentFilter = 'brightness(1.05) contrast(1.03) saturate(1.1)';
-    let soundEnabled = true;
-    let isCapturing = false;
+      // --- Web Audio API Sound Effects (Zero external files needed) ---
+      let audioCtx = null;
 
-    // --- Pastel Frame Themes ---
-    const THEMES = {
-      strawberry: {
-        bg: '#FFE5EC',
-        border: '#F497B6',
-        photoBorder: '#FFFFFF',
-        text: '#C95D7E',
-        bowFill: '#FFB3C6',
-        bowTail: '#FFCCD9',
-        bowStroke: '#C95D7E',
-        gingham: false
-      },
-      ballet: {
-        bg: '#FFF8FA',
-        border: '#F2B5C8',
-        photoBorder: '#FFE5EC',
-        text: '#B8657E',
-        bowFill: '#FFC2D4',
-        bowTail: '#FFE0E9',
-        bowStroke: '#B8657E',
-        gingham: false
-      },
-      lavender: {
-        bg: '#EFE6FA',
-        border: '#C3A6E8',
-        photoBorder: '#FFFFFF',
-        text: '#7B5EA7',
-        bowFill: '#D8C2F5',
-        bowTail: '#E8DCFA',
-        bowStroke: '#7B5EA7',
-        gingham: false
-      },
-      buttercream: {
-        bg: '#FFF9DB',
-        border: '#F2C97D',
-        photoBorder: '#FFFFFF',
-        text: '#B58338',
-        bowFill: '#FFE08C',
-        bowTail: '#FFECB8',
-        bowStroke: '#B58338',
-        gingham: false
-      },
-      mint: {
-        bg: '#E6F7EF',
-        border: '#95D5B2',
-        photoBorder: '#FFFFFF',
-        text: '#4D8B6F',
-        bowFill: '#B7E4C7',
-        bowTail: '#D8F3DC',
-        bowStroke: '#4D8B6F',
-        gingham: false
-      },
-      gingham: {
-        bg: '#FFF5F8',
-        border: '#F284A6',
-        photoBorder: '#FFFFFF',
-        text: '#C95D7E',
-        bowFill: '#FFA6C1',
-        bowTail: '#FFD1DF',
-        bowStroke: '#C95D7E',
-        gingham: true
-      }
-    };
-
-    // --- Web Audio API Sound Effects (Zero external files needed) ---
-    let audioCtx = null;
-
-    function ensureAudio() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-    }
-
-    function playCountdownBeep(isFinal = false) {
-      if (!soundEnabled) return;
-      ensureAudio();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(isFinal ? 880 : 660, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.18);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.18);
-    }
-
-    function playShutterSound() {
-      if (!soundEnabled) return;
-      ensureAudio();
-      const now = audioCtx.currentTime;
-
-      // Crisp mechanical shutter noise burst + subtle chime
-      const bufferSize = audioCtx.sampleRate * 0.12;
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.025));
+      function ensureAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
       }
 
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
+      function playCountdownBeep(isFinal = false) {
+        if (!soundEnabled) return;
+        ensureAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(isFinal ? 880 : 660, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          audioCtx.currentTime + 0.18,
+        );
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.18);
+      }
 
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1800, now);
+      function playShutterSound() {
+        if (!soundEnabled) return;
+        ensureAudio();
+        const now = audioCtx.currentTime;
 
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0.35, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+        // Crisp mechanical shutter noise burst + subtle chime
+        const bufferSize = audioCtx.sampleRate * 0.12;
+        const buffer = audioCtx.createBuffer(
+          1,
+          bufferSize,
+          audioCtx.sampleRate,
+        );
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] =
+            (Math.random() * 2 - 1) *
+            Math.exp(-i / (audioCtx.sampleRate * 0.025));
+        }
 
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      noise.start(now);
-    }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
 
-    // --- Generate Reusable Bow Image from SVG for Canvas Drawing ---
-    function createBowImage(theme) {
-      return new Promise((resolve) => {
-        const svg = `
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(1800, now);
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+      }
+
+      // --- Generate Reusable Bow Image from SVG for Canvas Drawing ---
+      function createBowImage(theme) {
+        return new Promise((resolve) => {
+          const svg = `
           <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100">
             <path d="M50 48 C32 22, 8 26, 14 48 C18 62, 38 56, 50 50 Z" fill="${theme.bowFill}" stroke="${theme.bowStroke}" stroke-width="3.5" stroke-linejoin="round"/>
             <path d="M50 48 C68 22, 92 26, 86 48 C82 62, 62 56, 50 50 Z" fill="${theme.bowFill}" stroke="${theme.bowStroke}" stroke-width="3.5" stroke-linejoin="round"/>
@@ -656,229 +892,261 @@
             <rect x="43" y="42" width="14" height="15" rx="6" fill="${theme.border}" stroke="${theme.bowStroke}" stroke-width="3.5"/>
           </svg>
         `;
-        const img = new Image();
-        img.onload = () => resolve(img);
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      });
-    }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src =
+            "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        });
+      }
 
-    // --- Render Full Photo Strip onto Canvas ---
-    async function renderStrip() {
-      const theme = THEMES[currentTheme];
-      const W = stripCanvas.width;
-      const H = stripCanvas.height;
+      // --- Render Full Photo Strip onto Canvas ---
+      async function renderStrip() {
+        const theme = THEMES[currentTheme];
+        const W = stripCanvas.width;
+        const H = stripCanvas.height;
 
-      // 1. Background fill
-      stripCtx.fillStyle = theme.bg;
-      stripCtx.fillRect(0, 0, W, H);
+        // 1. Background fill
+        stripCtx.fillStyle = theme.bg;
+        stripCtx.fillRect(0, 0, W, H);
 
-      // Optional Pink Gingham Pattern
-      if (theme.gingham) {
-        const size = 28;
-        stripCtx.fillStyle = 'rgba(255, 182, 203, 0.28)';
-        for (let y = 0; y < H; y += size) {
-          for (let x = 0; x < W; x += size) {
-            if ((x / size + y / size) % 2 === 0) {
-              stripCtx.fillRect(x, y, size, size);
+        // Optional Pink Gingham Pattern
+        if (theme.gingham) {
+          const size = 28;
+          stripCtx.fillStyle = "rgba(255, 182, 203, 0.28)";
+          for (let y = 0; y < H; y += size) {
+            for (let x = 0; x < W; x += size) {
+              if ((x / size + y / size) % 2 === 0) {
+                stripCtx.fillRect(x, y, size, size);
+              }
             }
           }
         }
-      }
 
-      // 2. Dainty double border
-      stripCtx.strokeStyle = theme.border;
-      stripCtx.lineWidth = 4;
-      stripCtx.strokeRect(14, 14, W - 28, H - 28);
+        // 2. Dainty double border
+        stripCtx.strokeStyle = theme.border;
+        stripCtx.lineWidth = 4;
+        stripCtx.strokeRect(14, 14, W - 28, H - 28);
 
-      stripCtx.setLineDash([6, 6]);
-      stripCtx.lineWidth = 2;
-      stripCtx.strokeRect(22, 22, W - 44, H - 44);
-      stripCtx.setLineDash([]);
+        stripCtx.setLineDash([6, 6]);
+        stripCtx.lineWidth = 2;
+        stripCtx.strokeRect(22, 22, W - 44, H - 44);
+        stripCtx.setLineDash([]);
 
-      // 3. Draw 3 Photo Slots (or pastel placeholders before capture)
-      const photoW = 352;
-      const photoH = 310;
-      const startX = (W - photoW) / 2;
-      let currentY = 48;
+        // 3. Draw 3 Photo Slots (or pastel placeholders before capture)
+        const photoW = 352;
+        const photoH = 310;
+        const startX = (W - photoW) / 2;
+        let currentY = 48;
 
-      for (let i = 0; i < 3; i++) {
-        // Soft drop shadow behind photo frame
-        stripCtx.fillStyle = 'rgba(180, 110, 130, 0.12)';
-        stripCtx.fillRect(startX + 4, currentY + 5, photoW, photoH);
+        for (let i = 0; i < 3; i++) {
+          // Soft drop shadow behind photo frame
+          stripCtx.fillStyle = "rgba(180, 110, 130, 0.12)";
+          stripCtx.fillRect(startX + 4, currentY + 5, photoW, photoH);
 
-        if (capturedFrames[i]) {
-          stripCtx.drawImage(capturedFrames[i], startX, currentY, photoW, photoH);
-        } else {
-          stripCtx.fillStyle = '#FFFFFF';
-          stripCtx.fillRect(startX, currentY, photoW, photoH);
-          stripCtx.fillStyle = theme.text;
-          stripCtx.font = "italic 20px 'Playfair Display', Georgia, serif";
-          stripCtx.textAlign = 'center';
-          stripCtx.fillText(`Pose ${i + 1}`, W / 2, currentY + photoH / 2 + 6);
+          if (capturedFrames[i]) {
+            stripCtx.drawImage(
+              capturedFrames[i],
+              startX,
+              currentY,
+              photoW,
+              photoH,
+            );
+          } else {
+            stripCtx.fillStyle = "#FFFFFF";
+            stripCtx.fillRect(startX, currentY, photoW, photoH);
+            stripCtx.fillStyle = theme.text;
+            stripCtx.font = "italic 20px 'Playfair Display', Georgia, serif";
+            stripCtx.textAlign = "center";
+            stripCtx.fillText(
+              `Pose ${i + 1}`,
+              W / 2,
+              currentY + photoH / 2 + 6,
+            );
+          }
+
+          // Crisp frame border
+          stripCtx.strokeStyle = theme.photoBorder;
+          stripCtx.lineWidth = 8;
+          stripCtx.strokeRect(startX, currentY, photoW, photoH);
+
+          currentY += photoH + 26;
         }
 
-        // Crisp frame border
-        stripCtx.strokeStyle = theme.photoBorder;
-        stripCtx.lineWidth = 8;
-        stripCtx.strokeRect(startX, currentY, photoW, photoH);
+        // 4. Footer Caption & Date Stamp
+        const caption = captionInput.value.trim() || "xoxo • sweet memories";
+        const today = new Date().toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
 
-        currentY += photoH + 26;
+        stripCtx.fillStyle = theme.text;
+        stripCtx.textAlign = "center";
+        stripCtx.font = "italic 600 24px 'Playfair Display', Georgia, serif";
+        stripCtx.fillText(caption, W / 2, H - 82);
+
+        stripCtx.font = "600 14px 'Quicksand', sans-serif";
+        stripCtx.fillText(`✿ ${today} ✿`, W / 2, H - 52);
+
+        // 5. Stamp Decorative Bows on Strip
+        const bowImg = await createBowImage(theme);
+        stripCtx.drawImage(bowImg, 12, 10, 62, 62); // Top-left bow
+        stripCtx.drawImage(bowImg, W - 74, 10, 62, 62); // Top-right bow
+        stripCtx.drawImage(bowImg, W / 2 - 24, 342, 48, 48); // Bow between Pose 1 & 2
+        stripCtx.drawImage(bowImg, W / 2 - 24, 678, 48, 48); // Bow between Pose 2 & 3
+
+        // Update download link if all 3 photos are captured
+        if (capturedFrames.length === 3) {
+          downloadBtn.href = stripCanvas.toDataURL("image/png");
+          downloadBtn.classList.remove("disabled");
+        }
       }
 
-      // 4. Footer Caption & Date Stamp
-      const caption = captionInput.value.trim() || 'xoxo • sweet memories';
-      const today = new Date().toLocaleDateString('en-IN', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
+      // --- Capture Single Mirrored Frame ---
+      function captureSingleFrame() {
+        const frameCanvas = document.createElement("canvas");
+        frameCanvas.width = 704;
+        frameCanvas.height = 620;
+        const ctx = frameCanvas.getContext("2d");
+
+        // Center-crop webcam stream to match 352:310 aspect ratio
+        const vw = video.videoWidth || 640;
+        const vh = video.videoHeight || 480;
+        const targetAspect = frameCanvas.width / frameCanvas.height;
+        const videoAspect = vw / vh;
+
+        let sx = 0,
+          sy = 0,
+          sw = vw,
+          sh = vh;
+        if (videoAspect > targetAspect) {
+          sw = vh * targetAspect;
+          sx = (vw - sw) / 2;
+        } else {
+          sh = vw / targetAspect;
+          sy = (vh - sh) / 2;
+        }
+
+        // Mirror horizontally & apply selected aesthetic filter
+        ctx.save();
+        ctx.translate(frameCanvas.width, 0);
+        ctx.scale(-1, 1);
+        ctx.filter = currentFilter;
+        ctx.drawImage(
+          video,
+          sx,
+          sy,
+          sw,
+          sh,
+          0,
+          0,
+          frameCanvas.width,
+          frameCanvas.height,
+        );
+        ctx.restore();
+
+        return frameCanvas;
+      }
+
+      // --- 3-Pose Photobooth Sequence ---
+      const wait = (ms) => new Promise((res) => setTimeout(res, ms));
+
+      async function runPhotoboothSequence() {
+        if (isCapturing) return;
+        isCapturing = true;
+        ensureAudio();
+
+        startBtn.disabled = true;
+        downloadBtn.classList.add("disabled");
+        capturedFrames = [];
+        pills.forEach((p) => p.classList.remove("done"));
+        await renderStrip();
+
+        for (let shot = 0; shot < 3; shot++) {
+          countdownEl.classList.add("active");
+
+          for (let count = 3; count >= 1; count--) {
+            countdownEl.textContent = count;
+            playCountdownBeep(count === 1);
+            await wait(850);
+          }
+
+          countdownEl.classList.remove("active");
+
+          // Trigger flash + shutter click
+          flashEl.classList.remove("flash");
+          void flashEl.offsetWidth; // Reflow to restart animation
+          flashEl.classList.add("flash");
+          playShutterSound();
+
+          const frame = captureSingleFrame();
+          capturedFrames.push(frame);
+          pills[shot].classList.add("done");
+
+          await renderStrip();
+          if (shot < 2) await wait(650);
+        }
+
+        startBtn.querySelector("span").textContent = "Retake 3 Photos";
+        startBtn.disabled = false;
+        isCapturing = false;
+      }
+
+      // --- Event Listeners ---
+      startBtn.addEventListener("click", runPhotoboothSequence);
+
+      document.getElementById("swatchRow").addEventListener("click", (e) => {
+        const btn = e.target.closest(".swatch-btn");
+        if (!btn) return;
+        document
+          .querySelectorAll(".swatch-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTheme = btn.dataset.theme;
+        renderStrip();
       });
 
-      stripCtx.fillStyle = theme.text;
-      stripCtx.textAlign = 'center';
-      stripCtx.font = "italic 600 24px 'Playfair Display', Georgia, serif";
-      stripCtx.fillText(caption, W / 2, H - 82);
-
-      stripCtx.font = "600 14px 'Quicksand', sans-serif";
-      stripCtx.fillText(`✿ ${today} ✿`, W / 2, H - 52);
-
-      // 5. Stamp Decorative Bows on Strip
-      const bowImg = await createBowImage(theme);
-      stripCtx.drawImage(bowImg, 12, 10, 62, 62);                 // Top-left bow
-      stripCtx.drawImage(bowImg, W - 74, 10, 62, 62);             // Top-right bow
-      stripCtx.drawImage(bowImg, W / 2 - 24, 342, 48, 48);        // Bow between Pose 1 & 2
-      stripCtx.drawImage(bowImg, W / 2 - 24, 678, 48, 48);        // Bow between Pose 2 & 3
-
-      // Update download link if all 3 photos are captured
-      if (capturedFrames.length === 3) {
-        downloadBtn.href = stripCanvas.toDataURL('image/png');
-        downloadBtn.classList.remove('disabled');
-      }
-    }
-
-    // --- Capture Single Mirrored Frame ---
-    function captureSingleFrame() {
-      const frameCanvas = document.createElement('canvas');
-      frameCanvas.width = 704;
-      frameCanvas.height = 620;
-      const ctx = frameCanvas.getContext('2d');
-
-      // Center-crop webcam stream to match 352:310 aspect ratio
-      const vw = video.videoWidth || 640;
-      const vh = video.videoHeight || 480;
-      const targetAspect = frameCanvas.width / frameCanvas.height;
-      const videoAspect = vw / vh;
-
-      let sx = 0, sy = 0, sw = vw, sh = vh;
-      if (videoAspect > targetAspect) {
-        sw = vh * targetAspect;
-        sx = (vw - sw) / 2;
-      } else {
-        sh = vw / targetAspect;
-        sy = (vh - sh) / 2;
-      }
-
-      // Mirror horizontally & apply selected aesthetic filter
-      ctx.save();
-      ctx.translate(frameCanvas.width, 0);
-      ctx.scale(-1, 1);
-      ctx.filter = currentFilter;
-      ctx.drawImage(video, sx, sy, sw, sh, 0, 0, frameCanvas.width, frameCanvas.height);
-      ctx.restore();
-
-      return frameCanvas;
-    }
-
-    // --- 3-Pose Photobooth Sequence ---
-    const wait = (ms) => new Promise((res) => setTimeout(res, ms));
-
-    async function runPhotoboothSequence() {
-      if (isCapturing) return;
-      isCapturing = true;
-      ensureAudio();
-
-      startBtn.disabled = true;
-      downloadBtn.classList.add('disabled');
-      capturedFrames = [];
-      pills.forEach((p) => p.classList.remove('done'));
-      await renderStrip();
-
-      for (let shot = 0; shot < 3; shot++) {
-        countdownEl.classList.add('active');
-
-        for (let count = 3; count >= 1; count--) {
-          countdownEl.textContent = count;
-          playCountdownBeep(count === 1);
-          await wait(850);
-        }
-
-        countdownEl.classList.remove('active');
-
-        // Trigger flash + shutter click
-        flashEl.classList.remove('flash');
-        void flashEl.offsetWidth; // Reflow to restart animation
-        flashEl.classList.add('flash');
-        playShutterSound();
-
-        const frame = captureSingleFrame();
-        capturedFrames.push(frame);
-        pills[shot].classList.add('done');
-
-        await renderStrip();
-        if (shot < 2) await wait(650);
-      }
-
-      startBtn.querySelector('span').textContent = 'Retake 3 Photos';
-      startBtn.disabled = false;
-      isCapturing = false;
-    }
-
-    // --- Event Listeners ---
-    startBtn.addEventListener('click', runPhotoboothSequence);
-
-    document.getElementById('swatchRow').addEventListener('click', (e) => {
-      const btn = e.target.closest('.swatch-btn');
-      if (!btn) return;
-      document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentTheme = btn.dataset.theme;
-      renderStrip();
-    });
-
-    document.getElementById('filterRow').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      video.style.filter = currentFilter;
-    });
-
-    captionInput.addEventListener('input', () => {
-      renderStrip();
-    });
-
-    soundToggle.addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      soundToggle.textContent = `Sound: ${soundEnabled ? 'On' : 'Off'}`;
-    });
-
-    // --- Initialize Webcam & Blank Strip ---
-    async function initCamera() {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
-          audio: false
-        });
-        video.srcObject = stream;
+      document.getElementById("filterRow").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
         video.style.filter = currentFilter;
-      } catch (err) {
-        cameraError.style.display = 'block';
-        startBtn.disabled = true;
-      }
-      renderStrip();
-    }
+      });
 
-    initCamera();
-  </script>
-</body>
+      captionInput.addEventListener("input", () => {
+        renderStrip();
+      });
+
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = `Sound: ${soundEnabled ? "On" : "Off"}`;
+      });
+
+      // --- Initialize Webcam & Blank Strip ---
+      async function initCamera() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              width: { ideal: 1280 },
+              height: { ideal: 960 },
+              facingMode: "user",
+            },
+            audio: false,
+          });
+          video.srcObject = stream;
+          video.style.filter = currentFilter;
+        } catch (err) {
+          cameraError.style.display = "block";
+          startBtn.disabled = true;
+        }
+        renderStrip();
+      }
+
+      initCamera();
+    </script>
+  </body>
 </html>
